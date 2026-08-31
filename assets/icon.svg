@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Village icon</title>
+  <desc id="desc">A dark rounded square with three colorful isometric rooms.</desc>
+  <rect width="256" height="256" rx="54" fill="#0d1117"/>
+  <path d="M48 166 93 91l45 75-45 27Z" fill="#f3f6fb"/>
+  <path d="m93 91 45 75-45 27-45-27Z" fill="#dce3ec"/>
+  <path d="m112 177 49-82 49 82-49 28Z" fill="#6866f2"/>
+  <path d="m161 95 49 82-49 28-49-28Z" fill="#514fd7"/>
+  <rect x="97" y="184" width="88" height="30" rx="15" fill="#10b981"/>
+  <circle cx="97" cy="199" r="15" fill="#10b981"/>
+</svg>
