@@ -5,8 +5,8 @@ import config from '../village.config'
 
 export function Sidebar() {
   return (
-    <aside className="w-[340px] h-full bg-ink-900/85 backdrop-blur-md border-l border-ink-700 flex flex-col shrink-0">
-      <header className="px-4 pt-4 pb-3 border-b border-ink-700">
+    <aside className="app-sidebar w-[340px] h-full bg-ink-900/85 backdrop-blur-md border-l border-ink-700 flex flex-col shrink-0">
+      <header className="app-sidebar-header px-4 pt-4 pb-3 border-b border-ink-700">
         <div className="flex items-baseline justify-between">
           <h1 className="text-lg font-semibold tracking-tight text-ink-100">
             {config.organization.name}
