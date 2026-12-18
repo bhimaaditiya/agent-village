@@ -32,8 +32,8 @@ export default function App() {
   }, [setAdapter])
 
   return (
-    <div className="flex w-screen h-screen overflow-hidden">
-      <div className="flex-1 min-w-0 relative">
+    <div className="app-shell flex w-screen h-screen overflow-hidden">
+      <div className="village-pane flex-1 min-w-0 relative">
         <Village />
       </div>
       <Sidebar />
