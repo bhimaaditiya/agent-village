@@ -14,3 +14,108 @@ html, body, #root {
 }
 
 * { box-sizing: border-box; }
+
+@media (max-width: 700px) {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .village-pane {
+    flex: 0 0 59%;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    height: 41%;
+    min-height: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255,255,255,.10);
+    overflow: hidden;
+  }
+
+  .app-sidebar-header {
+    padding: 9px 13px 7px;
+  }
+
+  .app-sidebar-header h1 {
+    font-size: 15px;
+  }
+
+  .app-sidebar-header p {
+    font-size: 10px;
+  }
+
+  .app-sidebar > :nth-child(2) {
+    padding: 5px 12px;
+    min-height: 0;
+  }
+
+  .app-sidebar > :nth-child(3) {
+    flex: 1 1 55%;
+    min-height: 0;
+  }
+
+  .app-sidebar > :nth-child(4) {
+    flex: 1 1 45%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .app-sidebar > :nth-child(3) > div:first-child,
+  .app-sidebar > :nth-child(4) > div:first-child {
+    padding: 6px 12px 4px;
+    font-size: 10px;
+  }
+
+  .app-sidebar > :nth-child(3) ul {
+    padding: 0 8px 5px;
+  }
+
+  .app-sidebar > :nth-child(3) li {
+    padding: 4px 7px;
+    gap: 8px;
+  }
+
+  .app-sidebar > :nth-child(3) li > div span:first-child {
+    font-size: 11px;
+  }
+
+  .app-sidebar > :nth-child(3) li > div > div:last-child {
+    font-size: 9px;
+  }
+
+  .app-sidebar > :nth-child(4) ul {
+    padding: 0 8px 5px;
+  }
+
+  .app-sidebar > :nth-child(4) li {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  .app-sidebar > :nth-child(4) li .font-mono {
+    font-size: 9px;
+  }
+
+  canvas {
+    touch-action: pan-y;
+  }
+}
+
+@media (max-width: 380px) {
+  .village-pane { flex-basis: 56%; }
+  .app-sidebar { height: 44%; }
+}
