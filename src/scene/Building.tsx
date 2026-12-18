@@ -67,7 +67,7 @@ export function Building() {
       ))}
 
       {/* Interior glass partitions — horizontal dividers between top/middle/bottom rows */}
-      <GlassWall x={cx} z={-3} w={W} d={T * 0.6} h={HGLASS} />
+      <GlassWall x={cx} z={-3} w={W} d={T * 0.6} h={0.72} />
       <GlassWall x={cx} z={+3} w={W} d={T * 0.6} h={HGLASS} />
 
       {/* Interior glass partitions — vertical dividers between left/center/right cols */}
@@ -78,57 +78,37 @@ export function Building() {
       {ROOMS.map(room => <Room key={room.id} room={room} />)}
 
       <ExecutiveSuite />
-      <SupportInteriors />
+      <SharedSpaces />
       <WallArt />
     </group>
   )
 }
 
-function SupportInteriors() {
+function SharedSpaces() {
   return (
     <group>
-      {/* Backend infrastructure: three compact server racks */}
-      <group position={[8, 0, -6]}>
-        {[-1.65, 0, 1.65].map((x, i) => <group key={i} position={[x, 0, -2.1]}>
-          <mesh castShadow position={[0, 1.05, 0]}><boxGeometry args={[0.92, 2.1, 0.72]} /><meshStandardMaterial color="#26343b" metalness={0.55} roughness={0.35} /></mesh>
-          {[0.45, 0.88, 1.31, 1.74].map((y, j) => <group key={j}>
-            <mesh position={[0, y, 0.371]}><boxGeometry args={[0.72, 0.27, 0.025]} /><meshStandardMaterial color="#101b22" /></mesh>
-            {[-0.22, 0, 0.22].map((dx, k) => <mesh key={k} position={[dx, y, 0.39]}><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#27d7c5" emissive="#27d7c5" emissiveIntensity={0.5} /></mesh>)}
-          </group>)}
-        </group>)}
-      </group>
-      {/* Project hub: shared table, screens and meeting seats */}
+      {/* Project hub: meeting table kept clear of team workstations */}
       <group position={[0, 0, 6]}>
-        <mesh castShadow position={[0, 0.72, 0]}><boxGeometry args={[4.5, 0.14, 1.65]} /><meshStandardMaterial color="#344c54" /></mesh>
-        {[-1.55, -0.52, 0.52, 1.55].map(x => <mesh key={x} position={[x, 0.36, 0]}><boxGeometry args={[0.09, 0.72, 1.35]} /><meshStandardMaterial color="#26373d" /></mesh>)}
-        {[-1.35, 0, 1.35].map(x => <mesh key={x} castShadow position={[x, 0.98, -0.25]}><boxGeometry args={[0.62, 0.42, 0.05]} /><meshStandardMaterial color="#14252d" emissive="#1c8b91" emissiveIntensity={0.5} /></mesh>)}
-        {[-1.45, 1.45].map(x => <mesh key={x} position={[x, 0.42, 1.25]}><boxGeometry args={[0.62, 0.12, 0.62]} /><meshStandardMaterial color="#40545b" /></mesh>)}
+        <mesh castShadow position={[0, 0.72, 0]}><boxGeometry args={[4.2, 0.14, 1.55]} /><meshStandardMaterial color="#344c54" /></mesh>
+        {[-1.55, -0.52, 0.52, 1.55].map(x => <mesh key={x} position={[x, 0.36, 0]}><boxGeometry args={[0.08, 0.72, 1.25]} /><meshStandardMaterial color="#26373d" /></mesh>)}
+        {[-1.25, 0, 1.25].map(x => <mesh key={x} castShadow position={[x, 1.02, -0.2]}><boxGeometry args={[0.68, 0.42, 0.05]} /><meshStandardMaterial color="#14252d" emissive="#1c8b91" emissiveIntensity={0.45} /></mesh>)}
+        {[-1.55, 1.55].map(x => <mesh key={x} castShadow position={[x, 0.42, 1.18]}><boxGeometry args={[0.62, 0.12, 0.62]} /><meshStandardMaterial color="#40545b" /></mesh>)}
       </group>
-      {/* Cafe table and lounge counter */}
+      {/* Lounge cafe: round table, seats and service counter */}
       <group position={[8, 0, 0]}>
-        <mesh castShadow position={[0, 0.48, 0]}><cylinderGeometry args={[0.85, 0.85, 0.12, 24]} /><meshStandardMaterial color="#8b6849" /></mesh>
-        <mesh position={[0, 0.24, 0]}><cylinderGeometry args={[0.12, 0.16, 0.48, 12]} /><meshStandardMaterial color="#46565a" /></mesh>
-        {[-1.2, 1.2].map(x => <mesh key={x} position={[x, 0.42, 0]}><cylinderGeometry args={[0.32, 0.32, 0.12, 12]} /><meshStandardMaterial color="#d0b18a" /></mesh>)}
-        <mesh castShadow position={[2.65, 0.62, -1.35]}><boxGeometry args={[1.1, 1.2, 0.55]} /><meshStandardMaterial color="#526b68" /></mesh>
+        <mesh castShadow position={[0, 0.5, 0]}><cylinderGeometry args={[0.82, 0.82, 0.12, 24]} /><meshStandardMaterial color="#8b6849" /></mesh>
+        <mesh position={[0, 0.25, 0]}><cylinderGeometry args={[0.12, 0.16, 0.5, 12]} /><meshStandardMaterial color="#46565a" /></mesh>
+        {[-1.15, 1.15].map(x => <group key={x} position={[x, 0, 0]}><mesh castShadow position={[0, 0.43, 0]}><boxGeometry args={[0.58, 0.12, 0.58]} /><meshStandardMaterial color="#d0b18a" /></mesh><mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.07, 0.07, 0.42, 10]} /><meshStandardMaterial color="#46565a" /></mesh></group>)}
+        <mesh castShadow position={[2.55, 0.58, -1.35]}><boxGeometry args={[1.0, 1.1, 0.55]} /><meshStandardMaterial color="#526b68" /></mesh>
+        <mesh castShadow position={[2.55, 1.18, -1.35]}><boxGeometry args={[0.78, 0.08, 0.38]} /><meshStandardMaterial color="#c5d6d1" /></mesh>
       </group>
-      {/* Quiet focus pods */}
+      {/* Quiet focus area: two compact individual pods */}
       <group position={[8, 0, 6]}>
-        {[-1.65, 1.15].map((x, i) => <group key={i} position={[x, 0, 0]}>
-          <mesh castShadow position={[0, 0.72, 0]}><boxGeometry args={[1.7, 0.12, 1.35]} /><meshStandardMaterial color="#526b70" /></mesh>
-          <mesh castShadow position={[0, 1.22, -0.48]}><boxGeometry args={[0.85, 0.52, 0.05]} /><meshStandardMaterial color="#152a32" emissive="#1c8b91" emissiveIntensity={0.35} /></mesh>
+        {[-1.55, 1.25].map((x, i) => <group key={i} position={[x, 0, 0]}>
+          <mesh castShadow position={[0, 0.7, 0]}><boxGeometry args={[1.65, 0.12, 1.25]} /><meshStandardMaterial color="#526b70" /></mesh>
+          <mesh castShadow position={[0, 1.2, -0.42]}><boxGeometry args={[0.82, 0.5, 0.05]} /><meshStandardMaterial color="#152a32" emissive="#1c8b91" emissiveIntensity={0.35} /></mesh>
+          <mesh castShadow position={[0, 0.38, 0.78]}><boxGeometry args={[0.62, 0.12, 0.55]} /><meshStandardMaterial color="#303b49" /></mesh>
         </group>)}
-      </group>
-      {/* Creative audio and visual production desk */}
-      <group position={[-8, 0, 6]}>
-        <mesh castShadow position={[0, 0.72, -1.55]}><boxGeometry args={[4.8, 0.16, 0.75]} /><meshStandardMaterial color="#303b49" /></mesh>
-        {[-1.55, 0, 1.55].map(x => <mesh key={x} castShadow position={[x, 1.25, -1.55]}><boxGeometry args={[0.9, 0.85, 0.08]} /><meshStandardMaterial color="#101b26" emissive="#315e78" emissiveIntensity={0.42} /></mesh>)}
-        <mesh castShadow position={[0, 0.85, -0.92]}><boxGeometry args={[1.5, 0.16, 0.42]} /><meshStandardMaterial color="#687783" /></mesh>
-        {[-2.15, 2.15].map(x => <mesh key={x} position={[x, 0.55, -1.55]}><boxGeometry args={[0.42, 0.9, 0.38]} /><meshStandardMaterial color="#171e29" /></mesh>)}
-      </group>
-      {/* Deployment wall display */}
-      <group position={[-8, 0, 0]}>
-        <mesh castShadow position={[0, 1.45, -2.55]}><boxGeometry args={[4.4, 1.5, 0.12]} /><meshStandardMaterial color="#14242c" emissive="#164c56" emissiveIntensity={0.22} /></mesh>
-        {[-1.25, 0, 1.25].map((x, i) => <mesh key={i} position={[x, 1.48, -2.46]}><boxGeometry args={[0.9, 0.65, 0.035]} /><meshStandardMaterial color="#173b42" emissive="#27d7c5" emissiveIntensity={0.45} /></mesh>)}
       </group>
     </group>
   )
